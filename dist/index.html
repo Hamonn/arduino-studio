@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5eddf">
+  <meta name="description" content="Your electronics workbench, in the browser. Explore a 3D Arduino, adjust components, and bring circuits to life.">
+  <title>Arduino Studio — a little room for big ideas</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6" rx=".5"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M1 12h4l3-7 4 14 4-14 3 7h4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m14 2-9 12h7l-2 8 9-12h-7Z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m9 15 6-6m-7 3-3 3a4 4 0 0 0 6 6l3-3m-4-12 3-3a4 4 0 0 1 6 6l-3 3"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="m12 4-6 5H2v6h4l6 5ZM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M4 3h13l4 4v14H3V3Z"/><path d="M7 3v7h10V3M7 21v-7h10v7"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></symbol>
+  </defs></svg>
+  <div class="app" id="app">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a href="#" class="side-brand" aria-label="Arduino Studio home"><span>∿</span></a>
+      <div class="nav-group">
+        <button class="nav-btn active" data-nav="workbench" title="Workbench" aria-label="Workbench" aria-current="page"><svg><use href="#i-grid"/></svg><span class="nav-tip">Workbench</span></button>
+        <button class="nav-btn" data-nav="components" title="Circuits" aria-label="Circuits"><svg><use href="#i-chip"/></svg><span class="nav-tip">Circuits</span></button>
+        <button class="nav-btn" data-nav="schematic" title="Schematic" aria-label="Toggle schematic"><svg><use href="#i-wave"/></svg><span class="nav-tip">Schematic</span></button>
+        <button class="nav-btn" data-nav="code" title="Sketch" aria-label="Focus sketch"><svg><use href="#i-code"/></svg><span class="nav-tip">Sketch</span></button>
+      </div>
+      <div class="nav-bottom"><button class="nav-btn" data-nav="settings" title="Settings" aria-label="Settings"><svg><use href="#i-settings"/></svg><span class="nav-tip">Settings</span></button><span class="sidebar-caption">MAKE SOMETHING.</span><button class="nav-btn" id="help-button" title="Controls & shortcuts" aria-label="Controls and shortcuts"><svg><use href="#i-info"/></svg></button></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Arduino Studio"><svg class="infinity" viewBox="0 0 90 44" aria-hidden="true"><path d="M44 22C34 7 31 5 23 5a17 17 0 1 0 0 34c8 0 11-2 21-17S57 5 66 5a17 17 0 1 1 0 34c-9 0-12-2-22-17Z"/><path class="sign" d="M16 22h13m30 0h14m-7-7v14"/></svg><span class="brand-type">ARDUINO <b>STUDIO</b><small>A LITTLE ROOM FOR BIG IDEAS.</small></span></a>
+        <div class="project-name"><span class="tiny-label">YOUR WORKBENCH</span><button id="project-name" title="Rename circuit">Untitled circuit <span>⌄</span></button></div>
+        <div class="top-actions"><span class="saved" id="save-status"><span></span> All changes saved</span><button class="button subtle" id="export-button"><svg><use href="#i-download"/></svg><span>Export sketch</span></button></div>
+      </header>
+      <main class="workbench">
+        <section class="scene-panel" aria-label="Interactive Arduino simulator">
+          <svg class="board-traces" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true"><g><path d="M0 90h60l20-20h200l30-30h200l40-40M0 100h70l20-20h200l30-30h160M1000 55h-55l-25 25H780l-30-30h-70M1000 730h-130l-35-35H620l-30 30H350l-30 30H120l-20-20H0M1000 750H880l-40-40H660M0 500h30l20 20v120l25 25h90M995 140h-15l-20 20v180l25 25h15"/><circle cx="480" cy="50" r="5"/><circle cx="680" cy="50" r="5"/><circle cx="165" cy="665" r="5"/></g></svg>
+          <div class="scene-heading"><div><div class="eyebrow"><span class="status-dot" id="status-dot"></span><span id="run-status">READY TO EXPERIMENT</span></div><h1 id="circuit-heading">A simple spark.</h1><p id="circuit-subtitle">One LED. A world of possibilities.</p></div><button class="chip" id="board-info"><svg><use href="#i-chip"/></svg> UNO R3 <span>5V</span></button></div>
+          <div class="stage" id="stage"><canvas id="board-canvas" aria-label="3D circuit. Drag to orbit, shift-drag to pan, scroll to zoom." tabindex="0"></canvas><svg id="callout-lines" class="callout-lines" aria-hidden="true"></svg><div id="callouts" class="callouts"></div><div id="loading" class="loading"><span class="loading-ring"></span>Building your workbench…</div></div>
+          <section class="schematic-panel" id="schematic-panel" hidden aria-label="Circuit schematic"><div class="panel-mini-head"><span>THE CONNECTIONS</span><button class="icon-button" id="close-schematic" aria-label="Close schematic"><svg><use href="#i-close"/></svg></button></div><div id="schematic-content"></div></section>
+          <div class="scene-bottom"><div class="scene-note"><span class="crosshair">⌖</span><span>YOUR IDEAS, IN CIRCUIT.</span></div><div class="view-tools" role="toolbar" aria-label="3D view controls"><button class="icon-button" data-view="left" title="Rotate left (Q)" aria-label="Rotate left"><svg><use href="#i-reset"/></svg></button><button class="icon-button flip" data-view="right" title="Rotate right (E)" aria-label="Rotate right"><svg><use href="#i-reset"/></svg></button><i></i><button class="icon-button" data-view="out" title="Zoom out" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button><button class="icon-button" data-view="in" title="Zoom in" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button><i></i><button class="icon-button" data-view="reset" title="Reset view (R)" aria-label="Reset view"><svg><use href="#i-focus"/></svg></button><button class="icon-button is-on" data-view="flow" aria-label="Toggle current flow" aria-pressed="true" title="Current flow (F)"><svg><use href="#i-bolt"/></svg></button><button class="icon-button" data-view="labels" aria-label="Toggle labels" aria-pressed="true" title="Component labels (L)"><svg><use href="#i-link"/></svg></button></div><button class="view-help" id="view-help">DRAG TO ORBIT <span>·</span> SCROLL TO ZOOM <span>?</span></button></div>
+        </section>
+        <aside class="inspector-column" aria-label="Circuit controls and sketch">
+          <section class="component-panel panel" id="component-panel"><div class="panel-tabs" role="tablist" aria-label="Component information"><button class="selected" role="tab" aria-selected="true" data-tab="component">COMPONENT</button><button role="tab" aria-selected="false" data-tab="pinout">PINOUT</button><span id="part-count">04 PARTS</span></div><div id="component-content" class="component-content" role="tabpanel"></div></section>
+          <section class="sketch-panel panel" id="sketch-panel"><div class="sketch-head"><div><svg><use href="#i-code"/></svg><span>THE SKETCH</span><span class="filename">circuit.ino</span></div><div class="sketch-actions"><button class="icon-button" id="copy-code" title="Copy sketch" aria-label="Copy sketch"><svg><use href="#i-copy"/></svg></button><button class="icon-button" id="expand-code" title="Expand sketch" aria-label="Expand sketch"><svg><use href="#i-focus"/></svg></button></div></div><div class="code-area" id="code-area"><pre id="code-view" class="code-view" tabindex="0" aria-label="Arduino sketch"></pre></div><div class="serial"><div class="serial-head"><span class="serial-dot"></span><span>SERIAL MONITOR</span><span class="baud">9600 baud</span><button id="clear-serial" title="Clear serial monitor" aria-label="Clear serial monitor">CLEAR</button></div><div class="serial-lines" id="serial-lines" role="log" aria-live="off"><div class="serial-empty">A little quiet here. Run your circuit.</div></div></div><div class="runbar"><button id="run-button" class="run-button"><svg><use href="#i-play"/></svg><span>Run simulation</span><kbd>SPACE</kbd></button><button id="reset-simulation" class="reset-simulation" title="Reset simulation" aria-label="Reset simulation"><svg><use href="#i-reset"/></svg></button></div></section>
+        </aside>
+      </main>
+      <section class="circuit-library" id="circuit-library" aria-label="Circuit library"><div class="library-head"><h2>MAKE IT YOURS <span>Pick a circuit. Start tinkering.</span></h2><div class="library-controls"><span id="library-count">01 / 07</span><button class="icon-button" id="library-prev" aria-label="Previous circuits"><svg class="flip" ><use href="#i-chevron"/></svg></button><button class="icon-button" id="library-next" aria-label="More circuits"><svg><use href="#i-chevron"/></svg></button></div></div><div class="circuit-list" id="circuit-list"></div></section>
+      <footer><span><span class="footer-dot"></span> NO HARDWARE. JUST CURIOSITY.</span><span>BUILT FOR THE THINGS YOU HAVEN'T MADE YET. <span class="footer-star">✳</span></span></footer>
+    </div>
+  </div>
+  <dialog id="settings-dialog"><form method="dialog"><div class="dialog-head"><div><span class="eyebrow">YOUR WORKSPACE</span><h2>A few preferences.</h2></div><button class="icon-button" aria-label="Close settings"><svg><use href="#i-close"/></svg></button></div><div id="settings-content"></div><button class="button dialog-done">Back to tinkering <svg><use href="#i-chevron"/></svg></button></form></dialog>
+  <dialog id="help-dialog"><form method="dialog"><div class="dialog-head"><div><span class="eyebrow">GET COMFORTABLE</span><h2>Meet your workbench.</h2></div><button class="icon-button" aria-label="Close help"><svg><use href="#i-close"/></svg></button></div><p>Pick a circuit below, adjust its components, then bring it to life. Click a part in the 3D view to inspect it.</p><dl class="shortcuts"><div><dt>Orbit the circuit</dt><dd>Drag · Q / E</dd></div><div><dt>Pan</dt><dd>Shift + drag · WASD</dd></div><div><dt>Zoom</dt><dd>Scroll · + / −</dd></div><div><dt>Run / stop</dt><dd>Space</dd></div><div><dt>Reset view</dt><dd>R</dd></div><div><dt>Current flow / labels</dt><dd>F / L</dd></div></dl><p class="help-note">Circuits use interactive behavior models. The sketch reflects your component settings and can be exported for Arduino.</p><button class="button dialog-done">Let's make something <svg><use href="#i-chevron"/></svg></button></form></dialog>
+  <dialog id="rename-dialog"><form id="rename-form"><div class="dialog-head"><h2>Name your circuit.</h2><button type="button" class="icon-button" id="close-rename" aria-label="Close"><svg><use href="#i-close"/></svg></button></div><label class="tiny-label" for="rename-input">PROJECT NAME</label><input id="rename-input" maxlength="48" autocomplete="off" required><button class="button dialog-done">Save name <svg><use href="#i-save"/></svg></button></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
