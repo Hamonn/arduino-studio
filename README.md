@@ -8,7 +8,7 @@ A browser-based 3D Arduino workbench inspired by the inspected reference site's 
 bash run.sh
 ```
 
-Open http://localhost:4173. The project is buildless and self-hosts its Three.js modules, fonts, and application assets.
+Open http://localhost:4173. If that port is taken, run `PORT=4174 bash run.sh` and open that port instead. Files are served with `Cache-Control: no-cache`, so a normal reload picks up changes. The project is buildless and self-hosts its Three.js modules, fonts, and application assets.
 
 ## Features
 
@@ -39,6 +39,16 @@ The **Circuits** button in the sidebar (or the **O** key) opens a panel with two
 - **Examples**: the seven interactive presets, with search across names, descriptions, and features such as "PWM" or "analog input".
 - **My circuits**: up to 24 custom circuits kept in this browser. **New circuit** starts a blank one in the builder, and **Import** adds a saved JSON file as a new entry. Each circuit shows a top-view thumbnail of its boards, parts, and wires. Click the thumbnail (or the eye button) to expand a larger preview with its parts and their positions, every connection by terminal name, and the pin drivers, without leaving the current circuit. For each circuit you can also open it, rename it inline, duplicate it, export it as JSON, or delete it (click twice to confirm). Edits in the builder are saved to whichever circuit is open, and the header name follows it. A custom circuit saved by an earlier version is migrated as "My first circuit".
 
+## Editing the sketch
+
+The sketch panel shows the sketch generated from the current circuit. Click the pencil button (or the **Sketch** sidebar button, then the pencil) to edit it:
+
+- Edits are kept separately for every preset and every custom circuit, saved automatically in this browser (also with **Ctrl/Cmd+S**). **Tab** indents and **Esc** finishes editing.
+- An **EDITED** badge marks a changed sketch. **Copy** and **Export sketch** use your edited code.
+- The diff button compares your code with the generated sketch line by line.
+- If you change the circuit after editing, the badge turns into **EDITED · OUT OF DATE**. Your code is kept. Reset (click twice) brings back the generated sketch.
+- The simulation still follows the circuit and its settings, not the edited code. Edits are meant for uploading to a real board.
+
 **LED starter** loads an editable example: D13 → 220 Ω resistor → LED anode, with the cathode connected to GND. It can be cleared or altered like any custom circuit.
 
 Breadboard A–E share a net within each numbered column; F–J share a separate net. The center trench separates those groups. Each of the four power rails runs across its breadboard. Additional breadboards have independent connections until joined by wires.
@@ -50,7 +60,7 @@ Shortcuts in builder mode: **V** select, **W** wire, **Delete** remove selection
 ## Verification
 
 ```bash
-node --test tests/simulation.test.mjs tests/circuit-model.test.mjs tests/circuit-library.test.mjs tests/circuit-preview.test.mjs
+node --test tests/simulation.test.mjs tests/circuit-model.test.mjs tests/circuit-library.test.mjs tests/circuit-preview.test.mjs tests/sketch-store.test.mjs
 node --check dist/app.js
 node --check dist/scene.js
 node --check dist/builder.js
