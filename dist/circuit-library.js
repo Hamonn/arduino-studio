@@ -1,6 +1,6 @@
 // A small, immutable store for the user's saved custom circuits, plus search helpers
 // for the Circuits panel. Every function returns a new library; inputs are never mutated.
-import {PARTS,emptyCircuit,validateDocument,clone} from './circuit-model.js';
+import {PARTS,emptyCircuit,validateDocument,clone} from './circuit-model.js?v=4ed158d159';
 
 export const MAX_CIRCUITS=24;
 export const NAME_MAX=48;

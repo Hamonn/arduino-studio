@@ -4,3 +4,4 @@ node_modules/
 *.zip
 qa/
 graphify-out/
+tests/e2e/output/

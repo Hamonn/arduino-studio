@@ -1,7 +1,7 @@
 // Top-down 2D preview of a custom circuit document: a geometry model, an SVG thumbnail,
 // and a readable description. Uses the same coordinates as the 3D builder (x/z plane).
-import {PARTS,UNO_PINS,DRIVER_MODES,allBoards,gridSpec,holePosition,componentHoles,endpointList} from './circuit-model.js';
-import {COLORS} from './simulation.js';
+import {PARTS,UNO_PINS,DRIVER_MODES,allBoards,gridSpec,holePosition,componentHoles,endpointList} from './circuit-model.js?v=4ed158d159';
+import {COLORS} from './simulation.js?v=4ed158d159';
 
 const VIEW_PAD=4,BOARD_PAD=2.6,PART_PAD=1.3,UNO_PAD_X=6,UNO_PAD_Z=4.5;
 const RAIL_ROWS=['P','N','P2','N2'];

@@ -1,5 +1,5 @@
-import {PARTS,ROWS,WIRE_COLORS,DRIVER_MODES,CircuitDocument,emptyCircuit,starterCircuit,allBoards,gridSpec,endpointList,componentHoles,solveCircuit,customSketch,validateDocument,clone} from './circuit-model.js';
-import {BuilderView} from './builder-scene.js';
+import {PARTS,ROWS,WIRE_COLORS,DRIVER_MODES,CircuitDocument,emptyCircuit,starterCircuit,allBoards,gridSpec,endpointList,componentHoles,solveCircuit,customSketch,validateDocument,clone} from './circuit-model.js?v=4ed158d159';
+import {BuilderView} from './builder-scene.js?v=4ed158d159';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon=id=>`<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;

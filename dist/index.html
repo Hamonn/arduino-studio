@@ -8,7 +8,7 @@
   <title>Arduino Studio — a little room for big ideas</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4ed158d159">
 </head>
 <body>
   <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -73,6 +73,6 @@
   <dialog id="rename-dialog"><form id="rename-form"><div class="dialog-head"><h2>Name your circuit.</h2><button type="button" class="icon-button" id="close-rename" aria-label="Close"><svg><use href="#i-close"/></svg></button></div><label class="tiny-label" for="rename-input">PROJECT NAME</label><input id="rename-input" maxlength="48" autocomplete="off" required><button class="button dialog-done">Save name <svg><use href="#i-save"/></svg></button></form></dialog>
   <dialog id="circuits-dialog" class="circuits-dialog" aria-labelledby="circuits-title"><div class="dialog-head"><div><span class="eyebrow">YOUR CIRCUITS</span><h2 id="circuits-title">What shall we make?</h2></div><button type="button" class="icon-button" id="close-circuits" aria-label="Close circuits"><svg><use href="#i-close"/></svg></button></div><label class="circuits-search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="circuits-search" type="search" placeholder="Search circuits, parts, or features…" aria-label="Search circuits" autocomplete="off"></label><section class="circuits-section" aria-labelledby="examples-title"><div class="circuits-section-head"><h3 id="examples-title">EXAMPLES</h3><span class="circuits-count" id="examples-count"></span></div><div class="circuits-examples" id="circuits-examples"></div></section><section class="circuits-section" aria-labelledby="mine-title"><div class="circuits-section-head"><h3 id="mine-title">MY CIRCUITS</h3><span class="circuits-count" id="mine-count"></span><div class="circuits-section-actions"><button type="button" class="button" id="circuits-import"><svg><use href="#i-download"/></svg>Import</button><button type="button" class="button circuits-primary" id="circuits-new"><svg><use href="#i-plus"/></svg>New circuit</button><input type="file" id="circuits-file" accept="application/json,.json" hidden></div></div><ul class="circuits-mine" id="circuits-mine"></ul></section></dialog>
   <div id="toast" class="toast" role="status"></div>
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=4ed158d159"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 // The Circuits dialog: browse example presets and manage the user's saved custom circuits.
 // State changes go through the host's `commit`, which owns persistence and the builder.
-import {validateDocument} from './circuit-model.js';
-import {previewSVG,describeCircuit} from './circuit-preview.js';
-import {MAX_CIRCUITS,addCircuit,renameCircuit,duplicateCircuit,removeCircuit,searchPresets,searchCustom,circuitStats,fileSlug,formatUpdated} from './circuit-library.js';
+import {validateDocument} from './circuit-model.js?v=4ed158d159';
+import {previewSVG,describeCircuit} from './circuit-preview.js?v=4ed158d159';
+import {MAX_CIRCUITS,addCircuit,renameCircuit,duplicateCircuit,removeCircuit,searchPresets,searchCustom,circuitStats,fileSlug,formatUpdated} from './circuit-library.js?v=4ed158d159';
 
 const MAX_IMPORT_BYTES=200_000;
 const CONFIRM_MS=3000;
@@ -41,12 +41,17 @@ export function createCircuitsPanel(host){
  function mineRow(item,current){
   const {parts,wires}=circuitStats(item.data),active=current.mode==='custom'&&current.id===item.id,confirm=confirming===item.id;
   const open=previewing===item.id;
-  return `<li class="mine-row${active?' active':''}${open?' previewing':''}" data-id="${item.id}"><button type="button" class="mine-thumb" data-action="preview" data-id="${item.id}" aria-expanded="${open}" aria-controls="preview-${item.id}" title="${open?'Hide preview':'Preview'}">${previewSVG(item.data,{title:`Preview of ${item.name}`})}</button><div class="mine-main">${nameCell(item)}<small>${plural(parts,'part')} · ${plural(wires,'wire')} · ${esc(formatUpdated(item.updated))}${active?' · <em>open now</em>':''}</small></div><div class="mine-actions"><button type="button" class="icon-button" data-action="preview" data-id="${item.id}" title="${open?'Hide preview':'Preview'}" aria-label="${open?'Hide preview of':'Preview'} ${esc(item.name)}" aria-pressed="${open}">${icon('eye')}</button><button type="button" class="icon-button" data-action="rename" data-id="${item.id}" title="Rename" aria-label="Rename ${esc(item.name)}">${icon('edit')}</button><button type="button" class="icon-button" data-action="duplicate" data-id="${item.id}" title="Duplicate" aria-label="Duplicate ${esc(item.name)}">${icon('copy')}</button><button type="button" class="icon-button" data-action="export" data-id="${item.id}" title="Export JSON" aria-label="Export ${esc(item.name)}">${icon('save')}</button><button type="button" class="${confirm?'mine-confirm':'icon-button'}" data-action="delete" data-id="${item.id}" title="Delete" aria-label="${confirm?'Confirm delete':'Delete'} ${esc(item.name)}">${confirm?'Delete?':icon('close')}</button></div></li>${open?previewRow(item):''}`;
+  return `<li class="mine-row${active?' active':''}${open?' previewing':''}" data-id="${item.id}"><button type="button" class="mine-thumb" data-action="preview" data-id="${item.id}" aria-expanded="${open}" aria-controls="preview-${item.id}" title="${open?'Hide preview':'Preview'}">${previewSVG(item.data,{title:`Preview of ${item.name}`})}</button><div class="mine-main">${nameCell(item)}<small>${plural(parts,'part')} · ${plural(wires,'wire')} · ${esc(formatUpdated(item.updated))}${active?' · <em>open now</em>':''}</small></div><div class="mine-actions"><button type="button" class="icon-button" data-action="preview" data-id="${item.id}" title="${open?'Hide preview':'Preview'}" aria-label="${open?'Hide preview of':'Preview'} ${esc(item.name)}" aria-pressed="${open}">${icon('eye')}</button><button type="button" class="icon-button" data-action="rename" data-id="${item.id}" title="Rename" aria-label="Rename ${esc(item.name)}">${icon('edit')}</button><button type="button" class="icon-button" data-action="duplicate" data-id="${item.id}" title="Duplicate" aria-label="Duplicate ${esc(item.name)}">${icon('copy')}</button><button type="button" class="icon-button" data-action="export" data-id="${item.id}" title="Export JSON" aria-label="Export ${esc(item.name)}">${icon('save')}</button><button type="button" class="${confirm?'mine-confirm':'icon-button'}" data-action="delete" data-id="${item.id}" title="Delete" aria-label="${confirm?'Confirm delete':'Delete'} ${esc(item.name)}">${confirm?'Delete?':icon('close')}</button></div></li>${open?previewRow(item,active):''}`;
  }
  function previewList(title,items,empty,line){
   return `<div class="pv-block"><h4>${title} <span>${items.length}</span></h4>${items.length?`<ul>${items.map(line).join('')}</ul>`:`<p>${empty}</p>`}</div>`;
  }
- function previewRow(item){
+ // An already-open circuit gets a disabled button: "opening" it again would change nothing on screen.
+ function openButton(item,alreadyOpen){
+  if(alreadyOpen)return `<button type="button" class="button pv-open-now" disabled>${icon('focus')}Already open in the builder</button>`;
+  return `<button type="button" class="button circuits-primary" data-action="open" data-id="${item.id}">${icon('chevron')}Open in builder</button>`;
+ }
+ function previewRow(item,alreadyOpen){
   const info=describeCircuit(item.data);
   return `<li class="mine-preview" id="preview-${item.id}"><div class="pv-large">${previewSVG(item.data,{title:`Top view of ${item.name}`})}</div><div class="pv-info">${
    previewList('PARTS',info.parts,'No parts placed yet.',p=>`<li><b>${esc(p.name)}</b><span>${esc(p.place)}</span>${p.details?`<small>${esc(p.details)}</small>`:''}</li>`)
@@ -54,7 +59,7 @@ export function createCircuitsPanel(host){
    previewList('CONNECTIONS',info.wires,'No wires connected yet.',w=>`<li><i class="pv-swatch" style="background:${esc(w.color)}"></i><span>${esc(w.from)} → ${esc(w.to)}</span></li>`)
   }${
    previewList('PIN DRIVERS',info.drivers,'No pin drivers set.',d=>`<li><span>${esc(d)}</span></li>`)
-  }</div><div class="pv-actions"><button type="button" class="button circuits-primary" data-action="open" data-id="${item.id}">${icon('chevron')}Open in builder</button></div></li>`;
+  }</div><div class="pv-actions">${openButton(item,alreadyOpen)}</div></li>`;
  }
 
  function render(){
@@ -70,7 +75,8 @@ export function createCircuitsPanel(host){
 
  function attempt(fn){try{return fn();}catch(error){host.toast(error.message);return null;}}
  function finishRename(save){
-  const input=q('[data-rename]');if(!input)return;
+  // Re-rendering removes the focused input, which fires focusout and would re-enter here mid-render.
+  const input=q('[data-rename]');if(!input||!renaming)return;
   const id=input.dataset.rename,value=input.value;renaming=null;
   if(save)host.commit(renameCircuit(host.getLibrary(),id,value));
   render();

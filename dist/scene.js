@@ -1,5 +1,5 @@
 import * as T from './assets/three.module.js';
-import {COLORS} from './simulation.js';
+import {COLORS} from './simulation.js?v=4ed158d159';
 
 const NAVY='#253045',BRASS='#b29b70',CREAM='#eee6d5';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);

@@ -60,12 +60,23 @@ Shortcuts in builder mode: **V** select, **W** wire, **Delete** remove selection
 ## Verification
 
 ```bash
-node --test tests/simulation.test.mjs tests/circuit-model.test.mjs tests/circuit-library.test.mjs tests/circuit-preview.test.mjs tests/sketch-store.test.mjs
-node --check dist/app.js
-node --check dist/scene.js
-node --check dist/builder.js
-node --check dist/builder-scene.js
+node --test tests/*.test.mjs        # unit tests, including the module version check
+node tests/e2e/run.mjs              # browser E2E suites (headless Chromium)
+node tests/e2e/run.mjs sketch       # only suites whose name contains "sketch"
 ```
+
+The E2E runner starts `run.sh` on a free port and a headless Chromium with a throwaway profile, then stops both. It looks for `chromium`, `chromium-browser`, `google-chrome`, or `google-chrome-stable`; set `CHROME_BIN` to use another binary. Screenshots are written to `tests/e2e/output/`, which is ignored by git.
+
+## Module versions (cache busting)
+
+Every local module import, the stylesheet, and the entry script carry `?v=<content hash>`, so browsers never mix cached old modules with new ones. After changing anything in `dist/`, run:
+
+```bash
+node scripts/version-assets.mjs           # update the version everywhere
+node scripts/version-assets.mjs --check   # verify (also enforced by the unit tests)
+```
+
+All references share one version, so a module is never loaded twice under different URLs. Vendor files in `dist/assets/` are not versioned.
 
 ## Dependencies and assets
 

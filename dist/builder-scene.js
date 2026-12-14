@@ -1,7 +1,7 @@
 import * as T from './assets/three.module.js';
-import {makeLed,makeResistor,makeButton,makeKnob,makeSensor,makeServo,makeBuzzer,makeBreadboard,box,cylinder,mat,mesh,texture,labelPlane,materials} from './scene.js';
-import {PARTS,allBoards,allHoles,endpointList,componentHoles,canPlace} from './circuit-model.js';
-import {COLORS} from './simulation.js';
+import {makeLed,makeResistor,makeButton,makeKnob,makeSensor,makeServo,makeBuzzer,makeBreadboard,box,cylinder,mat,mesh,texture,labelPlane,materials} from './scene.js?v=4ed158d159';
+import {PARTS,allBoards,allHoles,endpointList,componentHoles,canPlace} from './circuit-model.js?v=4ed158d159';
+import {COLORS} from './simulation.js?v=4ed158d159';
 
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 function partModel(part){const p=part.properties;const factories={led:()=>makeLed(p.color),rgb:()=>makeLed('white',true),resistor:()=>makeResistor(p.ohms),button:makeButton,knob:makeKnob,servo:makeServo,buzzer:makeBuzzer,sensor:makeSensor};const g=factories[part.type]();g.position.set(0,0,0);g.userData.part={id:part.id,name:PARTS[part.type].name};g.userData.component=part;return g;}

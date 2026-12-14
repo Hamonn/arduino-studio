@@ -1,8 +1,8 @@
-import {CIRCUITS,COLORS,getCircuit,normalizeValues,CircuitSimulation,sketchFor} from './simulation.js';
-import {createLibrary,ensureActive,activeCircuit,saveCircuitData,renameCircuit} from './circuit-library.js';
-import {createCircuitsPanel} from './circuits-panel.js';
-import {createSketchStore,sketchKey,resolveSketch,pruneSketches} from './sketch-store.js';
-import {createSketchEditor} from './sketch-editor.js';
+import {CIRCUITS,COLORS,getCircuit,normalizeValues,CircuitSimulation,sketchFor} from './simulation.js?v=4ed158d159';
+import {createLibrary,ensureActive,activeCircuit,saveCircuitData,renameCircuit} from './circuit-library.js?v=4ed158d159';
+import {createCircuitsPanel} from './circuits-panel.js?v=4ed158d159';
+import {createSketchStore,sketchKey,resolveSketch,pruneSketches} from './sketch-store.js?v=4ed158d159';
+import {createSketchEditor} from './sketch-editor.js?v=4ed158d159';
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const icon=id=>`<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
@@ -127,7 +127,7 @@ if($('#circuits-dialog'))circuitsPanel=createCircuitsPanel({dialog:$('#circuits-
 function syncBuilderRun(running){state.running=running;$('#run-button').classList.toggle('running',running);$('#run-button').innerHTML=icon(running?'stop':'play')+`<span>${running?'Stop simulation':'Run simulation'}</span><kbd>SPACE</kbd>`;$('#status-dot').classList.toggle('running',running);$('#sketch-panel').classList.toggle('running',running);if(running)initAudio();}
 async function start(){
  renderLibrary();renderProjectName();const id=location.hash.slice(1);if(CIRCUITS.some(c=>c.id===id))state.circuit=getCircuit(id);state.values=normalizeValues(state.circuit.id,state.allValues[state.circuit.id]);chooseCircuit(state.circuit.id);applySettings();
- try{await Promise.all([document.fonts.load('600 20px BarlowCond'),document.fonts.load('400 12px Barlow')]);const {WorkbenchScene}=await import('./scene.js');scene=new WorkbenchScene($('#board-canvas'),$('#stage'),{onSelect:id=>{if(builder?.active){builder.select(id);return;}state.selected=id;state.tab='component';renderInspector();},onPress:press,onParam:updateParam,onTick:tick});scene.setCircuit(state.circuit.id,state.values);applySettings();const {CircuitBuilder}=await import('./builder.js');builder=new CircuitBuilder(scene,{saved:activeCircuit(state.library)?.data,onChange:persist,onEnter:enterBuilder,onExit:()=>chooseCircuit(state.circuit.id),onMode:()=>{},renderCode,log,toast,onRunChange:syncBuilderRun,audio:updateAudio});if(initialCustom)enterBuilder();$('#loading').classList.add('done');window.__studio={state,get builder(){return builder;},enterBuilder,get scene(){return scene;},chooseCircuit,updateParam,setRunning,press,sketch:()=>currentSketch(),get output(){return builder?.active?builder.result?.outputs:simulation?.output;}};
+ try{await Promise.all([document.fonts.load('600 20px BarlowCond'),document.fonts.load('400 12px Barlow')]);const {WorkbenchScene}=await import('./scene.js?v=4ed158d159');scene=new WorkbenchScene($('#board-canvas'),$('#stage'),{onSelect:id=>{if(builder?.active){builder.select(id);return;}state.selected=id;state.tab='component';renderInspector();},onPress:press,onParam:updateParam,onTick:tick});scene.setCircuit(state.circuit.id,state.values);applySettings();const {CircuitBuilder}=await import('./builder.js?v=4ed158d159');builder=new CircuitBuilder(scene,{saved:activeCircuit(state.library)?.data,onChange:persist,onEnter:enterBuilder,onExit:()=>chooseCircuit(state.circuit.id),onMode:()=>{},renderCode,log,toast,onRunChange:syncBuilderRun,audio:updateAudio});if(initialCustom)enterBuilder();$('#loading').classList.add('done');window.__studio={state,get builder(){return builder;},enterBuilder,get scene(){return scene;},chooseCircuit,updateParam,setRunning,press,sketch:()=>currentSketch(),get output(){return builder?.active?builder.result?.outputs:simulation?.output;}};
  }catch(error){console.error('Workbench initialization:',error);contextAvailable=false;$('#loading').innerHTML='<div class="scene-error"><h2>A little more graphics power needed.</h2><p>The 3D workbench needs WebGL. Try enabling hardware acceleration or opening this page in another browser. You can still explore components and export sketches.</p></div>';$('#run-button').disabled=true;toast('3D view unavailable. Component controls and sketch export still work.');}
 }
 start();

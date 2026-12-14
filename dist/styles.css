@@ -108,3 +108,4 @@
 .diff-same .diff-text{color:#5d6b78}
 .sketch-panel.expanded .editor-gutter,.sketch-panel.expanded #code-editor,.sketch-panel.expanded .code-diff{font-size:13px}
 @media(max-width:740px){#code-editor{min-width:300px}.sketch-notice{padding:6px 10px}}
+.pv-open-now{color:var(--teal);border-color:#9cc7bf;background:#eef4ee;cursor:default}

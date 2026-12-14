@@ -1,6 +1,6 @@
 // Sketch panel editor: view / edit / diff modes over the per-circuit sketch store.
 // The host owns the store and persistence; this module owns the panel DOM.
-import {resolveSketch,saveSketch,resetSketch,lineDiff,diffSummary} from './sketch-store.js';
+import {resolveSketch,saveSketch,resetSketch,lineDiff,diffSummary} from './sketch-store.js?v=4ed158d159';
 
 const SAVE_DELAY=400,RESET_CONFIRM_MS=3000,INDENT='  ';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
